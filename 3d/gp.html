@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FS Rehberi · Yarışma günü</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gp.css">
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
+</script>
+</head>
+<body class="yukle">
+<canvas id="yol" aria-label="Üç boyutlu yarışma alanı"></canvas>
+<div id="perde"></div><div id="etiketler" aria-hidden="true"></div>
+<nav id="ust">
+  <button id="kamera">Kamera <kbd>C</kbd></button>
+  <button id="sesd" aria-pressed="true">Ses</button>
+  <button id="tam">Tam ekran</button>
+  <button id="durd">Duraklat <kbd>P</kbd></button>
+</nav>
+<p id="bekle" role="status"><span>Yarışma alanı hazırlanıyor</span><i><b></b></i></p>
+<script>if (location.protocol === 'file:') document.getElementById('bekle').innerHTML = 'Yarış yalnızca internetteki sitede çalışır: guideur.github.io';</script>
+<section id="menu">
+  <h1>Yarışma günü</h1>
+  <p class="alt">Formula Student'ın dört dinamik etabı. Araçlar zamana karşı yarışır, kurallar ve puanlar 2027 kitapçığından.</p>
+  <div id="etaplar" role="group" aria-label="Etap"></div>
+  <p id="etapNot"></p>
+  <div id="secici"><button id="once" aria-label="Önceki araç">‹</button><div><strong id="ad"></strong><span id="okul"></span></div><button id="sonra" aria-label="Sonraki araç">›</button></div>
+  <dl id="ozellik"></dl>
+  <div class="sec" id="turSec"><span>Tur</span><div data-ayar="tur"><button data-v="3">3</button><button data-v="6">6</button><button data-v="22">22 (tam)</button></div></div>
+  <div class="sec"><span>Rakip sürücüler</span><div data-ayar="duzey"><button data-v="orta">Orta</button><button data-v="iyi">İyi</button><button data-v="usta">Usta</button></div></div>
+  <div class="sec"><span>Işık</span><div data-ayar="isik"><button data-v="aksam">Gün batımı</button><button data-v="gunduz">Gündüz</button><button data-v="gece">Gece</button></div></div>
+  <div class="sec"><span>İdeal çizgi</span><div><button id="cizgiA" aria-pressed="true">Yolda göster</button></div></div>
+  <button id="basla" disabled>Piste çık</button>
+  <p class="tus"><kbd>Enter</kbd> başlat <kbd>W</kbd> gaz <kbd>S</kbd> fren <kbd>A</kbd> <kbd>D</kbd> direksiyon <kbd>B</kbd> arkaya bak <kbd>R</kbd> piste dön</p>
+  <p class="not">Direksiyona ve frene hiçbir yardım karışmaz. Rakip süreleri aynı fizikle hesaplandı, gerçek yarışma sonucu değildir; kütle ve çekiş düzeni araçların yayımlanmış değerleridir. UR-07E'nin motor düzeni yayımlanmadı; arkadan itiş ve 80 kW'lık kural sınırı kabul edildi. Kanat kuvveti çoğu araçta yayımlanmadığı için bütün araçlarda UR-07E'ninkidir; lastik, dingil mesafesi ve ağırlık dağılımı da ortaktır.</p>
+</section>
+<section id="bilgi" hidden><h2></h2><ul></ul><p>Geçmek için bir tuşa bas ya da dokun</p></section>
+<div id="bayrak" role="status" hidden><i></i><div><strong></strong><span></span></div></div>
+<div id="mesaj" role="status"></div>
+<div id="hud" hidden>
+  <div id="durumu"><strong></strong><span></span><em></em></div>
+  <ol id="liste"></ol>
+  <div id="sure"><b></b><span></span><span></span></div>
+  <canvas id="harita" width="360" height="270"></canvas>
+  <div id="hiz"><strong></strong><span>km/sa</span><i><b></b></i><small></small><em id="r2l" title="Sürüşe hazır: motorlar gaza tepki veriyor">R2D</em></div>
+</div>
+<div id="dokun" hidden><div id="yon"><i></i></div><button id="fr">Fren</button><button id="gz">Gaz</button></div>
+<section id="r2d" hidden role="status"><h2></h2><p></p><div><span id="r2f"><i></i>Fren <kbd>S</kbd></span><button id="baslat">Başlat <kbd>Enter</kbd></button></div><u aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></u></section>
+<section id="dur" hidden><h2>Duraklatıldı</h2><button data-is="devam">Devam et</button><button data-is="yeniden">Baştan başla</button><button data-is="menu">Menüye dön</button></section>
+<section id="degisim" hidden><h2>Sürücü değişimi</h2><p class="alt">22 km'yi iki sürücü paylaşır. İlk sürücü yarı yolda durur, ikinci sürücü biner. Bunun için 3 dakika vardır, süre bu arada durur; 3 dakikayı aşan kısım süreye eklenir (D 7). İkinci sürücü aracı yeniden sürüşe hazır moda alır.</p><button data-is="ikinci">İkinci sürücüyle çık</button></section>
+<section id="sonuc" hidden><h2></h2><p class="alt"></p><table><thead><tr><th></th><th>Araç</th><th>Süre</th><th>Ceza</th><th>Puan</th></tr></thead><tbody></tbody></table><p id="toplam"></p><div class="dug"><button data-is="sonraki"></button><button data-is="yeniden"></button><button data-is="tekrar">Tekrarı izle</button><button data-is="menu">Menü</button></div></section>
+<div id="tekrar" hidden><button data-is="t-">−5 s</button><button data-is="tkam">Kamera</button><button data-is="tarac">Araç</button><input type="range" id="tcubuk" min="0" max="1000" value="0" aria-label="Tekrarın neresi"><button data-is="t+">+5 s</button><button data-is="tbitir">Kapat</button></div>
+<script type="module" src="gp.js"></script>
+</body>
+</html>

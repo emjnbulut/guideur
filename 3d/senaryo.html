@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arıza senaryoları</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<script>if(parent!==window)document.documentElement.classList.add('ic');try{const t=parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="senaryo.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<div id="ust">
+  <nav id="liste" aria-label="Arızalar"></nav>
+  <label id="secim">Arıza <select id="sec" aria-label="Arıza seç"></select></label>
+  <main>
+    <header><p id="grup"></p><h2 id="ad"></h2><p id="ozet"></p></header>
+    <div id="sahne">
+      <canvas id="c" aria-label="Arızanın 3B görünümü. Sürükleyerek çevresinde dönebilirsin."></canvas>
+      <img id="poster" src="dep/dene_senaryolar.webp" alt="">
+      <div id="yukle" role="status"><span>Pist ve araç hazırlanıyor</span><i><b></b></i></div>
+      <div id="saat" hidden><b></b><span></span></div>
+      <dl id="olcu" hidden><div><dt>Hız</dt><dd id="o-v"></dd></div><div><dt>Motor gücü</dt><dd id="o-p"></dd></div><div><dt>Yüksek gerilim</dt><dd id="o-u"></dd></div></dl>
+      <svg id="ok" aria-hidden="true"><line></line><circle r="4"></circle></svg>
+      <div id="etiket" hidden></div>
+      <ul id="lejant" hidden><li class="s1">Kapatma devresi</li><li class="s2">Yüksek gerilim</li><li class="s3">Sinyal</li></ul>
+    </div>
+    <ol id="adimlar" aria-label="Adımlar"></ol>
+    <div id="anlatim">
+      <div id="metin" aria-live="polite"><small id="asama"></small><h3></h3><p></p><div class="kurallar"></div></div>
+      <div id="dugme"><button id="geri" aria-label="Önceki adım"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="oynat"></button><button id="ileri" aria-label="Sonraki adım"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button id="gercek">Gerçek hızda izle</button></div>
+    </div>
+    <section id="sema" aria-label="Devre şeması"><p id="durum"></p><div id="cizim"></div><div id="isiklar"></div></section>
+  </main>
+</div>
+<section id="ayrinti"><div id="neden"></div><div id="kayit"></div></section>
+<section id="hepsi"></section>
+<div class="not"><p><b>Kuraldan gelen sayılar:</b> kapatma devresinin süreleri (250 ms, 5 s, 60 V), BSPD’nin 5 kW, 30 bar ve 500 ms sınırları, pedal sensörlerinin 10 puan ve 100 ms sınırı, IMD’nin 500 Ω/V değeri, akünün 60 °C, 1 s, 500 ms ve %30 sınırları, atalet anahtarının 8–11 g aralığı, ön şarjın %95’i, mesajlarda 500 ms, acil frende 200 ms ve 10 m/s². Hepsi FS Rules 2027 v1.1’dedir.</p>
+<p><b>Örnek için seçilen sayılar:</b> araç sürücüyle 300 kg; akü 95 seri hücre, dolu hâlde 399 V, toplam direnci 0,08 Ω. Kuralın değer vermediği yerlerde tipik bir değer seçildi: rölelerin 20–100 ms’de açılması, 25 bar fren eşiği, IMD’nin 2 saniyesi, inverterin 100 ms’si, hücrenin 2,5 V sınırı gibi. Hız, akım ve gerilim basit bir modelle hesaplandı, ölçüm değildir.</p>
+<p>Aracın dış görünüşü UR-07E’den; elektrik parçalarının yerleri, kablolar ve akünün değerleri temsilîdir.</p></div>
+<script defer src="../sozluk.js"></script><script defer src="../ipucu.js"></script>
+<script defer src="../arac-veri.js"></script><script defer src="ornek-model.js"></script><script defer src="ornek-arac.js"></script>
+<script>
+// This must run even when file: or a missing dependency blocks the module itself.
+(() => {
+  const panel = document.getElementById("yukle");
+  const retry = document.createElement("button");
+  retry.textContent = "Yeniden dene";
+  retry.onclick = () => {
+    const id = document.getElementById("sec").value;
+    if (id) location.hash = id;
+    location.reload();
+  };
+  const timer = setTimeout(() => hata("Yükleme beklenenden uzun sürdü. Bağlantınızı kontrol edin veya biraz daha bekleyin."), 30000);
+  function hata(mesaj) {
+    clearTimeout(timer);
+    panel.classList.add("hata");
+    panel.querySelector("span").textContent = location.protocol === "file:"
+      ? "Tarayıcı yerel dosyadan 3B modülleri açamayabilir. Rehberi yerel HTTP sunucusundan veya HTTPS adresinden açın."
+      : mesaj;
+    panel.append(retry);
+  }
+  window.senaryoYukleme = {hata, bitti() { clearTimeout(timer); panel.hidden = true; }};
+})();
+</script>
+<script type="module" src="senaryo.js" onerror="senaryoYukleme.hata('Senaryo dosyaları yüklenemedi. Bağlantınızı veya çevrimdışı indirmeyi kontrol edin.')"></script>
+</body>
+</html>

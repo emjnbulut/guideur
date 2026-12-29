@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Örnek araçların 3B modelleri</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ornek.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<script defer src="../arac-veri.js"></script><script defer src="../arac-metin.js"></script><script defer src="../sozluk.js"></script><script defer src="../ipucu.js"></script>
+<script defer src="parca-sira.js"></script><script defer src="../cihaz.js"></script><script defer src="yukle.js"></script><script defer src="ornek-model.js"></script><script defer src="ornek-arac.js"></script><script defer src="ornek.js"></script>
+</head>
+<body>
+<div id="ust">
+  <label id="lA"><span>Araç</span><select id="sA" aria-label="Araç"></select></label>
+  <label id="lB"><span>Karşılaştır</span><select id="sB" aria-label="Yanına koyulacak araç"></select></label>
+  <div id="kip" class="seg" role="group" aria-label="İki aracın yerleşimi" hidden><button data-kip="yan">Yan yana</button><button data-kip="ust">Üst üste</button></div>
+  <nav id="yol" hidden><button id="geri"><span aria-hidden="true">←</span> <span class="uz">Araca dön</span><span class="ks">Araç</span></button><b id="yolad"></b></nav>
+  <button id="panelAc" aria-controls="panel" aria-expanded="false"><span class="uz">Parçalar ve devreler</span><span class="ks">Parçalar</span></button>
+</div>
+<main id="sahne">
+  <canvas id="c" tabindex="0" aria-label="Aracın 3B modeli. Sürükleyerek döndür, tekerlekle yaklaş, parçaya tıkla."></canvas>
+  <div id="etiket"></div>
+  <p id="durum" role="status">Model hazırlanıyor…</p>
+  <p id="calisir" role="status" hidden></p>
+  <article id="kart" hidden aria-live="polite"></article>
+</main>
+<aside id="panel"></aside>
+<div id="alt">
+  <div class="seg aracta" role="group" aria-label="Bakış yönü" id="bakis"><button data-bak="capraz">Çapraz</button><button data-bak="yan">Yan</button><button data-bak="ust">Üst</button><button data-bak="on">Ön</button><button data-bak="arka">Arka</button><button data-bak="kokpit">Kokpit</button></div>
+  <div class="seg aracta" role="group" aria-label="Gövde ve kanatlar" id="kabuk"><span>Gövde</span><button data-kabuk="dolu">Dolu</button><button data-kabuk="saydam">Saydam</button><button data-kabuk="gizli">Gizli</button></div>
+  <label id="lP" class="aracta"><span><span class="uz">Parçalara ayır</span><span class="ks">Ayır</span></span><input type="range" id="patlat" min="0" max="100" value="0"></label>
+  <label class="kut aracta"><input type="checkbox" id="olcu"><span>Ölçü<span class="uz"> çizgileri</span><span class="ks">ler</span></span></label>
+  <label class="kut aracta"><input type="checkbox" id="surucu"><span>Sürücü</span></label>
+  <button id="calis" class="ana parcada" aria-pressed="false">Çalıştır</button>
+  <label id="lAc" class="parcada"><span>Aç</span><input type="range" id="acik" min="0" max="100" value="0" aria-label="Parçayı aç"></label>
+  <label class="kut parcada"><input type="checkbox" id="numara" checked><span>Numaralar</span></label>
+  <button id="sifir" class="parcada">Başa al</button>
+</div>
+</body>
+</html>

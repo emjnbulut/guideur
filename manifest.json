@@ -1,0 +1,33 @@
+{
+ "id": "./",
+ "name": "FS Rehberi: Formula Student 2027",
+ "short_name": "FS Rehberi",
+ "description": "Formula Student 2027 kuralları Türkçe, parça parça açılan 11 araç, 17 arıza senaryosu, yarışma günü ve tur analizi. İnternetsiz de çalışır.",
+ "lang": "tr",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "categories": ["education", "sports"],
+ "icons": [
+  {"src": "img/uygulama/ikon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "img/uygulama/ikon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "img/uygulama/maske-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+  {"src": "img/uygulama/maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "shortcuts": [
+  {"name": "Departmanlar ve kurallar", "short_name": "Kurallar", "url": "./#departmanlar"},
+  {"name": "3B modeller", "url": "./#modeller"},
+  {"name": "Arıza senaryoları", "url": "./#senaryolar"},
+  {"name": "Yarışma günü", "url": "./#surus"}
+ ],
+ "screenshots": [
+  {"src": "img/uygulama/ekran-genis-1.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "Ana sayfa: araç, bölümlerin menüsüdür"},
+  {"src": "img/uygulama/ekran-genis-2.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "Parça parça açılan 3B modeller"},
+  {"src": "img/uygulama/ekran-dar-1.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Ana sayfa"},
+  {"src": "img/uygulama/ekran-dar-2.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Uludağ Racing UR-07E"},
+  {"src": "img/uygulama/ekran-dar-3.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Batarya bölümü"}
+ ]
+}
